@@ -28,6 +28,9 @@ describe('applyDiscount', () => {
   it('applies a coupon well above its minimum spend', () => {
     expect(applyDiscount(3000, { code: 'SAVE10', expiresAt: '2027-01-31' }, asOf)).toMatchObject({ amount: 2700, applied: true });
   });
+  it('ignores an expired coupon and returns the subtotal unchanged', () => {
+    expect(applyDiscount(3999, { code: 'SAVE20', expiresAt: '2026-10-31' }, asOf)).toEqual({ amount: 3999, applied: false, reason: 'expired' });
+  });
 });
 
 describe('calculateTax', () => {
