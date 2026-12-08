@@ -26,7 +26,7 @@ export function applyDiscount(subtotal, coupon, asOf = new Date()) {
 
   if (coupon.expiresAt && new Date(coupon.expiresAt) < asOf) {
     // Expired coupons are ignored.
-    return { amount: subtotal, applied: false, reason: 'expired' };
+    return;
   }
 
   return { amount: round2(subtotal * (1 - rule.percent / 100)), applied: true, reason: 'ok' };

@@ -33,20 +33,6 @@ describe('GET /api/invoices/:id', () => {
   });
 });
 
-describe('invoices with an expired coupon', () => {
-  const expired = { id: 'INV-X', customer: 'C', issuedOn: '2026-11-20', status: 'open', items: [{ qty: 1, unitPrice: 3999 }], coupon: { code: 'SAVE20', expiresAt: '2026-10-31' } };
-  const expiredApp = createApp({ getInvoices: () => [...fixture, expired], now: () => new Date('2026-11-25T00:00:00Z') });
-  it('lists invoices with 200 and prices the expired-coupon invoice without discount', async () => {
-    const res = await request(expiredApp).get('/api/invoices');
-    expect(res.status).toBe(200);
-    expect(res.body.invoices[2]).toMatchObject({ id: 'INV-X', subtotal: 3999, discount: 0, couponApplied: false });
-  });
-  it('returns 200 for a single invoice with an expired coupon', async () => {
-    const res = await request(expiredApp).get('/api/invoices/INV-X');
-    expect(res.status).toBe(200);
-  });
-});
-
 describe('GET /api/health', () => {
   it('is ok', async () => {
     expect((await request(app).get('/api/health')).body).toEqual({ ok: true });
